@@ -1,0 +1,7 @@
+build/
+bin/
+data/
+output/
+logs/
+proof_of_execution.tar.gz
+__pycache__/
