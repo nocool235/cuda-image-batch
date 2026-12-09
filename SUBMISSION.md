@@ -40,7 +40,7 @@ Results: I ran it on a Tesla T4 in Google Colab. Each filter processed all 141 i
 
 Problems I ran into:
 - My laptop has an NVIDIA GPU but no CUDA toolkit, and the code targets Linux, so I wrote it without being able to compile it locally and ran it on Google Colab.
-- Colab at first had no free GPU and offered a CPU-only runtime. There the build failed with "nvcc: No such file or directory", because Colab only installs the CUDA toolkit on GPU runtimes. Switching the runtime to a T4 GPU fixed it, and run.sh now saves nvidia-smi output to the logs, so the proof shows which GPU ran the code.
+- Colab at first had no free GPU and offered a CPU-only runtime. There the build failed with "nvcc: No such file or directory", because Colab only installs the CUDA toolkit on GPU runtimes. Switching the runtime to a T4 GPU fixed it. run.sh also saves nvidia-smi output to the logs, so the proof shows which GPU ran the code.
 
 Lessons learned:
 - Copying data to and from the GPU took longer than the kernels for every filter and every image size: 59–96% of the GPU time was copies. These filters do very little arithmetic per byte, so they are limited by memory transfer. Overlapping the copy of the next image with the kernels for the current one, using pinned memory and several streams, is the obvious next step.
