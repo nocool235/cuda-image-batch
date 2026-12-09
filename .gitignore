@@ -5,3 +5,4 @@ output/
 logs/
 proof_of_execution.tar.gz
 __pycache__/
+HANDOFF.md
